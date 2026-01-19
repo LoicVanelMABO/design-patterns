@@ -1,11 +1,17 @@
+import { Cheese } from "@/ingredients/Cheese";
+import { Dough } from "@/ingredients/Dough";
 import {
   ThinCrustDough,
   MarinaraSauce,
   ReggianoCheese,
 } from "@/ingredients/ingredients";
+import { Sauce } from "@/ingredients/Sauce";
 
 export abstract class Pizza {
   protected name!: string;
+  protected dough!:Dough;
+  protected sauce!:Sauce;
+  protected cheese!:Cheese;
 
   abstract prepare(): void;
 
@@ -19,15 +25,5 @@ export abstract class Pizza {
 
   box(): void {
     console.log("Place pizza in official PizzaStore box");
-  }
-}
-
-export class CheesePizza extends Pizza {
-  prepare(): void {
-    console.log(`Preparing ${this.name}`);
-
-    const dough = new ThinCrustDough(); // ❌ dépendance concrète
-    const sauce = new MarinaraSauce();
-    const cheese = new ReggianoCheese();
   }
 }

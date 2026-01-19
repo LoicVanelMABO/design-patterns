@@ -1,4 +1,5 @@
-import { CheesePizza, Pizza } from "./pizze/pizza";
+import { Pizza } from "./pizze/pizza";
+import { CheesePizza } from "./pizze/CheesePizza";
 
 export abstract class PizzaStore {
   orderPizza(type: string): Pizza {
@@ -13,13 +14,4 @@ export abstract class PizzaStore {
   }
 
   protected abstract createPizza(type: string): Pizza;
-}
-
-export class NYPizzaStore extends PizzaStore {
-  protected createPizza(type: string): Pizza {
-    if (type === "cheese") {
-      return new CheesePizza(); // ❌ pas de style injecté
-    }
-    throw new Error("Unknown pizza type");
-  }
 }
